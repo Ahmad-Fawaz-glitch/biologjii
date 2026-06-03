@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projekti Biologji 10 - Dieta Ideale dhe Piramida Ushqimore</title>
+    <style>
+        /* ==========================================================
+           VARIABLAT E NGJYRAVE DHE TEMATIKËS SË BIOLOGJISË
+           ========================================================== */
+        :root {
+            --primary-green: #2e8b57;
+            --light-green: #e8f5e9;
+            --dark-green: #1b5e20;
+            --accent-green: #4caf50;
+            --text-main: #2c3e50;
+            --text-light: #7f8c8d;
+            --bg-color: #f4fdf4;
+            --white: #ffffff;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* ==========================================================
+           RREGULLAT BAZË TË STILIZIMIT
+           ========================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.8;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* ==========================================================
+           PJESA E SIPËRME (HEADER) PËR PREZANTIM
+           ========================================================== */
+        header {
+            background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
+            color: var(--white);
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 8px solid var(--accent-green);
+            box-shadow: var(--box-shadow);
+        }
+
+        header h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+        }
+
+        .school-info {
+            background: rgba(255, 255, 255, 0.15);
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 25px;
+            margin-top: 20px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* ==========================================================
+           MENYJA E NAVIGIMIT (E NGJITUR LART)
+           ========================================================== */
+        nav {
+            background-color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 15px;
+        }
+
+        nav a {
+            color: var(--dark-green);
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 5px;
+            font-weight: 600;
+            border-radius: 25px;
+            transition: var(--transition);
+        }
+
+        nav a:hover, nav a:active {
+            background-color: var(--primary-green);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================
+           STRUKTURA KRYESORE E FAQES DHE KARTAT E INFORMACIONIT
+           ========================================================== */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 50px auto;
+        }
+
+        .section-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: var(--box-shadow);
+            border-left: 10px solid var(--primary-green);
+            transition: var(--transition);
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .section-title {
+            color: var(--dark-green);
+            font-size: 2.4em;
+            margin-bottom: 15px;
+            border-bottom: 3px solid var(--light-green);
+            padding-bottom: 15px;
+        }
+
+        .author-badge {
+            display: inline-block;
+            background-color: var(--light-green);
+            color: var(--dark-green);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 1em;
+            font-weight: 700;
+            margin-bottom: 25px;
+            border: 1px solid var(--accent-green);
+        }
+
+        p {
+            font-size: 1.15em;
+            margin-bottom: 20px;
+            text-align: justify;
+            color: #34495e;
+        }
+
+        /* ==========================================================
+           STILIZIMI I BURIMEVE TË INFORMACIONIT (CITIMET)
+           ========================================================== */
+        .source-container {
+            background-color: #f8f9fa;
+            border: 1px solid #ced4da;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 25px;
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+        }
+
+        .source-link {
+            color: #0056b3;
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 10px;
+            word-break: break-all;
+            transition: color 0.3s ease;
+        }
+
+        .source-link:hover {
+            text-decoration: underline;
+            color: #003d82;
+        }
+
+        /* ==========================================================
+           PIRAMIDA USHQIMORE (VIZUALIZIM I DETAJUAR)
+           ========================================================== */
+        .pyramid-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 50px 0;
+            perspective: 1000px;
+        }
+
+        .pyramid-level {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-bottom: 5px;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+            transition: var(--transition);
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pyramid-level:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .level-1 { width: 200px; background: linear-gradient(to right, #ff4757, #ff6b81); border-radius: 15px 15px 0 0; }
+        .level-2 { width: 400px; background: linear-gradient(to right, #ffa502, #ff7f50); }
+        .level-3 { width: 600px; background: linear-gradient(to right, #2ed573, #7bed9f); }
+        .level-4 { width: 800px; background: linear-gradient(to right, #eccc68, #f1c40f); color: #2c3e50; border-radius: 0 0 15px 15px; }
+
+        @media (max-width: 900px) {
+            .level-1 { width: 40%; }
+            .level-2 { width: 60%; }
+            .level-3 { width: 80%; }
+            .level-4 { width: 100%; font-size: 1.1em;}
+        }
+
+        /* ==========================================================
+           STILIZIMI I TABELAVE DHE LISTAVE
+           ========================================================== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        th, td {
+            padding: 18px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 1.1em;
+        }
+
+        th {
+            background-color: var(--primary-green);
+            color: var(--white);
+            font-size: 1.2em;
+            text-transform: uppercase;
+        }
+
+        tr:hover {
+            background-color: var(--light-green);
+        }
+
+        .macro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .macro-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            border-top: 6px solid var(--accent-green);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .macro-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .macro-card h3 {
+            color: var(--dark-green);
+            margin-bottom: 15px;
+            font-size: 1.6em;
+        }
+
+        ul {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 12px;
+            font-size: 1.1em;
+            color: #34495e;
+        }
+
+        /* ==========================================================
+           LLOGARITËSI I INDEKSIT TË MASËS TRUPORE (BMI)
+           ========================================================== */
+        .calculator-box {
+            background: var(--light-green);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            border: 2px dashed var(--primary-green);
+            margin-top: 30px;
+        }
+
+        .input-group {
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .input-group label {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark-green);
+        }
+
+        .input-group input {
+            padding: 12px 15px;
+            width: 250px;
+            border: 2px solid var(--primary-green);
+            border-radius: 8px;
+            font-size: 1.2em;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--accent-green);
+            box-shadow: 0 0 8px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-calc {
+            background-color: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .btn-calc:hover {
+            background-color: var(--dark-green);
+            transform: scale(1.05);
+        }
+
+        #bmi-result {
+            margin-top: 30px;
+            font-size: 1.6em;
+            font-weight: bold;
+            color: var(--dark-green);
+            min-height: 50px;
+        }
+
+        /* ==========================================================
+           STILIZIMI I KUIZIT INTERAKTIV
+           ========================================================== */
+        .quiz-container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            border: 3px solid var(--dark-green);
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .quiz-question {
+            font-size: 1.6em;
+            color: var(--text-main);
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .quiz-btn {
+            background-color: var(--light-green);
+            color: var(--text-main);
+            border: 2px solid var(--primary-green);
+            padding: 15px 20px;
+            font-size: 1.2em;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .quiz-btn:hover {
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+
+        .quiz-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .feedback-msg {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin: 25px 0;
+            min-height: 35px;
+        }
+
+        .correct { color: #2ed573; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+        .wrong { color: #ff4757; text-shadow: 1px 1px 2px rgba(0,0,0,0.1); }
+
+        #btn-next-q {
+            display: none;
+            background-color: #ffa502;
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 1.2em;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        #btn-next-q:hover {
+            background-color: #e69500;
+        }
+
+        /* ==========================================================
+           PJESA E FUNDME (FOOTER)
+           ========================================================== */
+        footer {
+            background-color: var(--text-main);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 5px solid var(--accent-green);
+        }
+
+        footer h2 {
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            color: #bdc3c7;
+            font-size: 1em;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Koka e Faqes për Prezantim -->
+    <header>
+        <h1>Dieta Ideale & Piramida Ushqimore</h1>
+        <p>Projekti në Lëndën e Biologjisë</p>
+        <div class="school-info">
+            Shkolla e Mesme: Myslym Keta | Klasa: 10-2
+        </div>
+    </header>
+
+    <!-- Menyja e Navigimit të Shpejtë (Për lehtësi në Smart Lab) -->
+    <nav>
+        <a href="#hyrja">Hyrja (Ahmad)</a>
+        <a href="#piramida">Piramida (Eduina)</a>
+        <a href="#rendesia">Rëndësia (Dajana)</a>
+        <a href="#makro">Makronutrientët (Erlin)</a>
+        <a href="#menuja">Menuja Ditore (Dorjan)</a>
+        <a href="#pasojat">Pasojat (Besnik)</a>
+        <a href="#bmi">Llogaritësi i BMI</a>
+        <a href="#kuizi">Kuizi Interaktiv</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- ==========================================
+             SEKSIONI 1: AHMAD (LIDERI) - HYRJA
+             ========================================== -->
+        <section id="hyrja" class="section-card">
+            <h2 class="section-title">Hyrja dhe Historiku i Piramidës Ushqimore</h2>
+            <div class="author-badge">Punoi Lideri i Grupit: Ahmad</div>
+            
+            <p>Përshëndetje mësuese dhe shokë e shoqe të klasës. Ky është projekti ynë përfundimtar, për të cilin kemi hulumtuar gjatë gjithë vitit akademik në lëndën e Biologjisë. Si lider i këtij grupi, detyra ime e parë ishte ndarja e saktë e tematikave midis anëtarëve, si dhe konceptimi i këtij prezantimi digjital. Për të realizuar një prezantim sa më bashkëkohor në Smart Lab, vendosëm ta kthejmë informacionin e librit tonë bazë (botimi Mediaprint) në një faqe uebi interaktive dhe të lehtë për t'u kuptuar nga të gjithë.</p>
+            
+            <p>Tema jonë është "Dieta Ideale dhe Piramida Ushqimore". Përpara se të kalojmë tek elementet biologjike, le të shohim shkurtimisht historikun. Koncepti i parë i një udhëzuesi ushqimor në formë piramide u prezantua në Suedi në vitin 1974. Në atë periudhë, vendi po përballej me rritje të ndjeshme të çmimeve të ushqimeve, dhe qeveria suedeze zhvilloi këtë model vizual për të udhëzuar qytetarët se si të ushqeheshin në mënyrë ekonomike, por duke ruajtur të gjitha vlerat ushqyese. Më vonë, në vitin 1992, Departamenti Amerikan i Bujqësisë (USDA) e përvetësoi dhe e përmirësoi këtë model, duke e kthyer atë në një standard global të edukimit ushqimor.</p>
+
+            <p>Përmes këtij projekti, ne do të analizojmë bazat e të ushqyerit të shëndetshëm, rëndësinë e makronutrientëve, dhe pasojat e kequshqyerjes, duke sjellë gjithashtu mjete ndërvepruese për t'ju testuar në fund.</p>
+
+            <div class="source-container">
+                <strong>Burimi i Informacionit (Historia):</strong>&nbsp; 
+                <a href="https://en.wikipedia.org/wiki/Food_pyramid_(nutrition)" target="_blank" class="source-link">Wikipedia: Historia e Piramidës Ushqimore</a>
+            </div>
+            <div class="source-container">
+                <strong>Burimi i Informacionit (Të dhënat globale):</strong>&nbsp; 
+                <a href="https://www.fao.org/nutrition/education/food-dietary-guidelines/home/en/" target="_blank" class="source-link">Organizata e Ushqimit dhe Bujqësisë e Kombeve të Bashkuara (FAO)</a>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             SEKSIONI 2: EDUINA - PIRAMIDA
+             ========================================== -->
+        <section id="piramida" class="section-card">
+            <h2 class="section-title">Çfarë është Piramida Ushqimore?</h2>
+            <div class="author-badge">Punoi: Eduina</div>
+            
+            <p>Piramida ushqimore është një udhëzues vizual thelbësor që ilustron raportin e saktë të grupeve ushqimore që një individ duhet të konsumojë çdo ditë për të ruajtur një shëndet optimal. Ajo ndahet në disa nivele (kate), ku gjerësia e secilit nivel tregon sasitë relative që duhen konsumuar. Sa më i gjerë të jetë niveli i piramidës, aq më e madhe duhet të jetë prania e atij grupi ushqimesh në dietën tonë ditore.</p>
+
+            <p>Struktura e piramidës mbështetet në këto grupe kryesore: Baza e piramidës përbëhet nga drithërat dhe karbohidratet komplekse, të cilat ofrojnë energjinë bazë. Niveli i dytë përfshin frutat dhe perimet, të cilat janë burimi kryesor i vitaminave, mineraleve dhe fibrave. Më lart gjenden proteinat dhe bulmetet (mishi, peshku, vezët, qumështi), të cilat janë thelbësore për ndërtimin e indeve. Në majë të piramidës gjenden yndyrnat e ngopura dhe ëmbëlsirat, të cilat duhen konsumuar në sasi minimale.</p>
+
+            <!-- Vizualizimi Interaktiv i Piramidës -->
+            <div class="pyramid-wrapper">
+                <div class="pyramid-level level-1" title="Ëmbëlsira, Vajra, Gjalp (Të konsumohen shumë rrallë)">Yndyrna & Ëmbëlsira (Pak)</div>
+                <div class="pyramid-level level-2" title="Mish pule, Peshk, Vezë, Qumësht, Djathë (2-3 racione në ditë)">Proteina & Bulmet (Sasi e Moderuar)</div>
+                <div class="pyramid-level level-3" title="Molla, Spinaq, Karrota, Brokoli, Portokalle (3-5 racione në ditë)">Fruta & Perime (Sasi e Konsiderueshme)</div>
+                <div class="pyramid-level level-4" title="Bukë e zezë, Oriz, Makarona integrale, Tërshërë (6-11 racione në ditë)">Drithëra & Karbohidrate (Baza)</div>
+            </div>
+
+            <p>Siç mund ta vini re nga skica e mësipërme, balanca është çelësi. Organizmi i njeriut nuk ka nevojë thelbësore për sheqerna të shtuara industriale për të mbijetuar, prandaj pjesa e sipërme e piramidës është shumë e ngushtë. Një dietë e balancuar garanton që qelizat tona të marrin ushqyesit e duhur për proceset metabolike, ashtu siç e kemi mësuar në kapitujt përkatës të biologjisë qelizore.</p>
+
+            <div class="source-container">
+                <strong>Burimi i Informacionit (Harvard):</strong>&nbsp; 
+                <a href="https://www.hsph.harvard.edu/nutritionsource/healthy-eating-pyramid/" target="_blank" class="source-link">Shkolla e Shëndetit Publik Harvard T.H. Chan - Piramida e Ushqyerjes së Shëndetshme</a>
+            </div>
+            <div class="source-container">
+                <strong>Burimi i Informacionit (MyPlate):</strong>&nbsp; 
+                <a href="https://www.myplate.gov/" target="_blank" class="source-link">MyPlate.gov - Udhëzimet zyrtare ushqimore (USDA)</a>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             SEKSIONI 3: DAJANA - RËNDËSIA E DIETËS
+             ========================================== -->
+        <section id="rendesia" class="section-card">
+            <h2 class="section-title">Rëndësia e Dietës Ideale dhe Përfitimet Shëndetësore</h2>
+            <div class="author-badge">Punoi: Dajana</div>
+            
+            <p>Shumë njerëz, veçanërisht të rinjtë, e keqkuptojnë fjalën "dietë", duke e lidhur atë vetëm me kufizimin e ushqimit për qëllime dobësimi. Në terminologjinë e saktë biologjike dhe mjekësore, "dietë" i referohet tërësisë së ushqimeve dhe pijeve që një individ konsumon rregullisht. Një dietë e shëndetshme është thelbësore, jo vetëm për të mbajtur një peshë trupore optimale, por për të mbështetur rritjen tonë fizike dhe zhvillimin kognitiv (të trurit), veçanërisht tani që jemi në moshën e adoleshencës.</p>
+
+            <p>Përfitimet kryesore shëndetësore të një diete të ekuilibruar përfshijnë:</p>
+            <ul>
+                <li><strong>Nivel i lartë dhe konstant i energjisë:</strong> Sigurimi i karbohidrateve komplekse mban nivelet e glukozës në gjak të qëndrueshme, duke shmangur lodhjen gjatë orëve të mësimit.</li>
+                <li><strong>Sistem imunitar i fuqishëm:</strong> Vitaminat dhe antioksidantët e marrë nga frutat dhe perimet mbrojnë trupin nga infeksionet dhe viruset.</li>
+                <li><strong>Shëndet i mirë mendor dhe humor i qëndrueshëm:</strong> Ushqyesit e duhur ndihmojnë në sintezën e neurotransmetuesve, si serotonina, e cila rregullon humorin.</li>
+                <li><strong>Sistem skeletor i fortë:</strong> Konsumimi i mjaftueshëm i kalciumit dhe vitaminës D është thelbësor për dendësinë kockore.</li>
+            </ul>
+
+            <p>Mjekësia moderne sugjeron disa lloje dietash të shëndetshme. Dy nga më të vlerësuarat shkencërisht janë: <strong>Dieta Mesdhetare</strong>, e cila është tradicionale edhe në vendin tonë dhe bazohet te vaji i ullirit ekstra i virgjër, peshku, perimet dhe drithërat integrale, duke mbrojtur sistemin kardiovaskular. Së dyti, <strong>Dieta DASH</strong> (Dietary Approaches to Stop Hypertension), e krijuar specifikisht për të ulur presionin e lartë të gjakut përmes reduktimit të kripës dhe shtimit të mineraleve nga perimet.</p>
+
+            <div class="source-container">
+                <strong>Burimi i Informacionit (OBSH):</strong>&nbsp; 
+                <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" class="source-link">Organizata Botërore e Shëndetësisë (OBSH) - Të dhëna mbi Dietën e Shëndetshme</a>
+            </div>
+            <div class="source-container">
+                <strong>Burimi i Informacionit (DASH Diet):</strong>&nbsp; 
+                <a href="https://www.nhlbi.nih.gov/education/dash-eating-plan" target="_blank" class="source-link">Instituti Kombëtar i Shëndetit (NIH) - Plani Ushqimor DASH</a>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             SEKSIONI 4: ERLIN - MAKRONUTRIENTËT
+             ========================================== -->
+        <section id="makro" class="section-card">
+            <h2 class="section-title">Klasifikimi i Makronutrientëve</h2>
+            <div class="author-badge">Punoi: Erlin</div>
+            
+            <p>Në këtë seksion do të analizojmë komponentët thelbësorë për të cilët bën fjalë teksti ynë i biologjisë. Ushqyesit ndahen në mikronutrientë (vitaminat dhe mineralet, që nevojiten në sasi të vogla) dhe makronutrientë. Makronutrientët janë substancat që i duhen trupit në sasi të mëdha për të prodhuar energji, për t'u rritur dhe për të riparuar indet e dëmtuara.</p>
+
+            <div class="macro-grid">
+                <div class="macro-card">
+                    <h3>Proteinat</h3>
+                    <p>Proteinat janë blloqet ndërtuese të organizmit. Ato përbëhen nga aminoacidet dhe janë përgjegjëse për ndërtimin e muskujve, indeve lidhore, lëkurës, dhe sintezën e enzimave e hormoneve që rregullojnë proceset jetësore.</p>
+                    <p><strong>Burimet kryesore:</strong> Mishi i bardhë (pula), mishi i viçit, peshku, vezët, qumështi, kosi, si dhe burimet bimore si fasulet, thjerrëzat dhe qiqrat.</p>
+                </div>
+                
+                <div class="macro-card">
+                    <h3>Karbohidratet</h3>
+                    <p>Karbohidratet janë burimi kryesor dhe më i shpejtë i energjisë për trupin e njeriut. Gjatë tretjes, ato shpërbëhen në glukozë, e cila qarkullon në gjak dhe hyn në qeliza për t'u përdorur si "karburant" për frymëmarrjen qelizore.</p>
+                    <p><strong>Burimet kryesore:</strong> Buka integrale, orizi kaf, makaronat, tërshëra, patatet, dhe frutat. Këshillohet përdorimi i karbohidrateve komplekse (të pafiltruara).</p>
+                </div>
+
+                <div class="macro-card">
+                    <h3>Yndyrnat (Lipidet)</h3>
+                    <p>Shpesh të keqkuptuara, yndyrnat janë jetike për shëndetin. Ato formojnë membranën qelizore, mbrojnë organet e brendshme nga goditjet, sigurojnë izolim termik dhe bëjnë të mundur përthithjen e vitaminave të tretshme në yndyrë (A, D, E, dhe K).</p>
+                    <p><strong>Burimet kryesore (të shëndetshme):</strong> Vaji i ullirit, avokado, arrat, bajamet, farat, dhe acidet yndyrore Omega-3 që gjenden tek peshqit e detit.</p>
+                </div>
+            </div>
+
+            <p style="margin-top:25px;">Një dietë e ekuilibruar duhet të përmbajë përafërsisht 50-60% karbohidrate komplekse, 15-20% proteina, dhe 20-30% yndyrna të shëndetshme. Ekuilibri i këtyre të trejave siguron funksionimin e përsosur të metabolizmit.</p>
+
+            <div class="source-container">
+                <strong>Burimi i Informacionit (MedlinePlus):</strong>&nbsp; 
+                <a href="https://medlineplus.gov/ency/article/002468.htm" target="_blank" class="source-link">MedlinePlus (SHBA) - Informacion mbi Makronutrientët</a>
+            </div>
+            <div class="source-container">
+                <strong>Burimi i Informacionit (BNF):</strong>&nbsp; 
+                <a href="https://www.nutrition.org.uk/healthy-sustainable-diets/starchy-foods-sugar-and-fibre/carbohydrates/" target="_blank" class="source-link">British Nutrition Foundation - Udhëzuesi i Nutricionit</a>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             SEKSIONI 5: DORJAN - MENUJA DITORE
+             ========================================== -->
+        <section id="menuja" class="section-card">
+            <h2 class="section-title">Modeli i një Menuje Ditore sipas Piramidës</h2>
+            <div class="author-badge">Punoi: Dorjan</div>
+            
+            <p>Për ta përkthyer teorinë e piramidës ushqimore në një zbatim praktik, kam përgatitur një shembull të një menuje të plotë ditore. Kjo menu është llogaritur posaçërisht për kërkesat energjetike të një nxënësi të moshës sonë (Gjimnazi), i cili kryen aktivitete të moderuara fizike (ecje për në shkollë, aktivitet fizik pasdite).</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Vakti i Ditës</th>
+                        <th>Ushqimi i Sugjeruar (Shembull)</th>
+                        <th>Vlerat Biologjike dhe Përfitimet</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Mëngjesi (Ora 07:30)</strong></td>
+                        <td>Një tas me tërshërë, qumësht me pak yndyrë, gjysmë banane e prerë, dhe një vezë e zier.</td>
+                        <td>Tërshëra siguron karbohidrate komplekse dhe fibra (ngopje e gjatë). Veza është burim proteine me vlerë të lartë biologjike, ndërsa banania ofron kalium për muskujt.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Paraditja (Ora 10:45)</strong></td>
+                        <td>Një mollë jeshile dhe 10-15 bajame të thekura.</td>
+                        <td>Siguron një "injeksion" të shpejtë energjie dhe fruktoze natyrale kur përqendrimi në mësim bie. Bajamet shtojnë yndyrnat e dobishme (Omega-6).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dreka (Ora 14:00)</strong></td>
+                        <td>Gjoks pule në zgarë (fileto), një racion oriz integral, dhe një sallatë e pasur me gjethe jeshile, domate dhe vaj ulliri.</td>
+                        <td>Mishi i pulës siguron hekur dhe proteina për riparimin e indeve. Oriz integral rimbush rezervat e glikogjenit. Vaj i ullirit ndihmon tretjen e vitaminave nga sallata.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Zemra / Pasditja (Ora 17:00)</strong></td>
+                        <td>Një gotë kos natyral i bardhë ose një fetë bukë thekre me gjalp kikiriku pa sheqer të shtuar.</td>
+                        <td>Kosi përmban baktere laktike (probiotikë) që përmirësojnë mikrobiomën e zorrëve, një koncept që trajtohet gjerësisht në librin e biologjisë, kapitulli i tretjes.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Darka (Ora 19:30)</strong></td>
+                        <td>Peshk i llojit levrek ose kocë në furrë, shoqëruar me perime të ziera në avull (brokoli, karrota).</td>
+                        <td>Një vakt i lehtë për t'u tretur para gjumit. Peshku ofron acide yndyrore Omega-3 të cilat mbështesin funksionin konjitiv (trurin), thelbësore për studimin.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>Përveç ushqimit të ngurtë, thelbësore për një dietë ideale është hidratimi. Një nxënës duhet të konsumojë mesatarisht 2 deri në 2.5 litra ujë në ditë për të lehtësuar procesin e shpërbërjes së makronutrientëve dhe për të larguar toksinat përmes veshkave. Pijet e gazuara dhe të sheqerosura janë përjashtuar plotësisht nga kjo menu.</p>
+
+            <div class="source-container">
+                <strong>Burimi i Informacionit (Planifikimi):</strong>&nbsp; 
+                <a href="https://www.eatright.org/food/planning/meal-planning" target="_blank" class="source-link">Akademia e Nutricionit dhe Dietologjisë (SHBA) - Këshilla për Planifikimin e Vakteve</a>
+            </div>
+            <div class="source-container">
+                <strong>Burimi i Informacionit (CDC):</strong>&nbsp; 
+                <a href="https://www.cdc.gov/healthyweight/healthy_eating/meals.html" target="_blank" class="source-link">Qendra për Kontrollin e Sëmundjeve (CDC) - Vaktet për Peshë të Shëndetshme</a>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             SEKSIONI 6: BESNIK - PASOJAT
+             ========================================== -->
+        <section id="pasojat" class="section-card">
+            <h2 class="section-title">Pasojat e një Diete të Pabalancuar (Kequshqyerja)</h2>
+            <div class="author-badge">Punoi: Besnik</div>
+            
+            <p>Pjesa ime mbyll kornizën teorike të këtij projekti duke evidentuar rreziqet klinike që vijnë nga mospërfillja e rregullave të mësipërme. Kequshqyerja është një term i gjerë që nuk përfshin vetëm mungesën e ushqimit (nënushqyerjen), por gjithashtu ushqyerjen e tepërt me kalori të zbrazëta, siç janë ushqimet e shpejta (fast food), ëmbëlsirat industriale dhe brumërat e tepërta.</p>
+            
+            <p>Problemi shëndetësor më i përhapur në shekullin e 21-të është **obeziteti** (mbipesha patologjike). Kur individi merr më shumë kalori sesa trupi ka aftësi të oksidojë (djegë) përmes aktivitetit, organizmi e ruan energjinë e tepërt në formën e lipideve (dhjamit) në indin adipoz. Kjo gjendje shpesh paraprin zhvillimin e Diabetit të Tipit 2, një patologji ku pankreasi prodhon insulinë, por qelizat e trupit nuk reagojnë ndaj saj (rezistenca ndaj insulinës), duke rritur rrezikshëm nivelin e glukozës në gjak.</p>
+
+            <p>Një formë tjetër e kequshqyerjes është mungesa specifike e mikronutrientëve. Për shembull, mungesa e hekurit në dietë shkakton anemi, duke reduktuar prodhimin e hemoglobinës në rruazat e kuqe të gjakut. Rrjedhimisht, qelizat marrin më pak oksigjen, duke shkaktuar lodhje kronike, marramendje dhe rënie drastike të përqendrimit shkollor.</p>
+
+            <ul>
+                <li><strong>Sëmundjet Kardiovaskulare:</strong> Konsumi i lartë i yndyrnave të ngopura (nga mishi i kuq i dhjamosur apo gjalpi) rrit nivelin e kolesterolit LDL (kolesteroli i keq), i cili formon pllaka në muret e arterieve, duke rritur rrezikun e infarktit në moshë madhore.</li>
+                <li><strong>Çrregullimet e Tretjes:</strong> Mungesa e fibrave dietike (të cilat gjenden kryesisht te frutat dhe drithërat integrale) shkakton probleme kronike të sistemit tretës dhe dëmton mikrobiomën.</li>
+                <li><strong>Mungesa e Zinkut dhe Vitaminës C:</strong> Kjo dobëson ndjeshëm sistemin imunitar, duke e bërë organizmin shumë më të prekshëm ndaj patogjenëve të jashtëm.</li>
+            </ul>
+
+            <div class="source-container">
+                <strong>Burimi i Informacionit (Obeziteti):</strong>&nbsp; 
+                <a href="https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight" target="_blank" class="source-link">OBSH - Të dhënat zyrtare mbi Obezitetin dhe Mbipeshën</a>
+            </div>
+            <div class="source-container">
+                <strong>Burimi i Informacionit (Sëmundjet Kronike):</strong>&nbsp; 
+                <a href="https://www.cdc.gov/nutrition/about-nutrition/why-it-matters.html" target="_blank" class="source-link">CDC - Lidhja mes ushqyerjes së keqe dhe sëmundjeve kronike</a>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             SEKSIONI 7: LLOGARITËSI BMI (VEÇORI INTERAKTIVE)
+             ========================================== -->
+        <section id="bmi" class="section-card">
+            <h2 class="section-title">Mjet Interaktiv: Llogaritësi i BMI (Indeksi i Masës Trupore)</h2>
+            <div class="author-badge">Programuar nga: Ahmad </div>
+            <p>Për ta bërë prezantimin tonë më praktik, kemi integruar këtë mjet llogaritës. Indeksi i Masës Trupore (BMI) është një tregues mjekësor i bazuar në raportin mes peshës dhe gjatësisë së një personi. Ai shërben si një indikator i shpejtë për të kuptuar nëse jeni në një peshë të shëndetshme. Mund të provoni të fusni të dhënat tuaja më poshtë (të dhënat nuk ruhen gjëkundi).</p>
+            
+            <div class="calculator-box">
+                <div class="input-group">
+                    <label for="pesha">Pesha juaj trupore (në Kilogramë):</label>
+                    <input type="number" id="pesha" placeholder="P.sh. 65" min="20" max="200">
+                </div>
+                <div class="input-group">
+                    <label for="gjatesia">Gjatësia juaj (në Centimetra):</label>
+                    <input type="number" id="gjatesia" placeholder="P.sh. 175" min="100" max="250">
+                </div>
+                <button class="btn-calc" onclick="llogaritBMI()">Kalkulo Rezultatin e BMI-së</button>
+                <div id="bmi-result">...</div>
+            </div>
+
+            <div class="source-container">
+                <strong>Burimi i Informacionit (Formula Mjekësore e BMI):</strong>&nbsp; 
+                <a href="https://www.nhlbi.nih.gov/health/educational/lose_wt/BMI/bmicalc.htm" target="_blank" class="source-link">NIH - Si të llogarisni Indeksin e Masës Trupore</a>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             SEKSIONI 8: KUIZI INTERAKTIV ME VLERËSIM
+             ========================================== -->
+        <section id="kuizi" class="section-card">
+            <h2 class="section-title">Kuizi i Biologjisë: Testoni Njohuritë e Fituara</h2>
+            <div class="author-badge">Dizenjuar nga Lideri i Grupit</div>
+            <p>Për të përmbyllur orën e prezantimit, ftojmë klasën t'i përgjigjet këtij kuizi të shkurtër. Ai është programuar në mënyrë të tillë që të shfaqë menjëherë përgjigjen e saktë në rast se ju bëni një zgjedhje të gabuar.</p>
+            
+            <div class="quiz-container">
+                <div class="quiz-question" id="quiz-question">Po ngarkohet pyetja e parë...</div>
+                <div class="quiz-options" id="quiz-options">
+                    <!-- Butonat e opsioneve do të shtohen këtu dinamikisht nga JavaScript -->
+                </div>
+                <div class="feedback-msg" id="quiz-feedback"></div>
+                <button id="btn-next-q" onclick="nextQuizQuestion()">Kalo te Pyetja e Radhës &raquo;</button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ==========================================
+         FOOTER (PJESA E FUNDME E FAQES)
+         ========================================== -->
+    <footer>
+        <h2>Faleminderit për Vëmendjen!</h2>
+        <p>Projekti Vjetor i Lëndës së Biologjisë - Realizuar nga Grupi i Punës:</p>
+        <p><strong>Ahmad (Lider), Eduina, Dajana, Erlin, Dorjan dhe Besnik.</strong></p>
+        <p>Gjimnazi "Myslym Keta" </p>
+    </footer>
+
+
+    <!-- ==========================================
+         SKRIPTET JAVASCRIPT PËR LOGJIKËN E FAQES
+         ========================================== -->
+    <script>
+        /* -------------------------------------------
+           LOGJIKA E LLOGARITËSIT TË BMI-së
+           ------------------------------------------- */
+        function llogaritBMI() {
+            let pesha = parseFloat(document.getElementById('pesha').value);
+            let gjatesiaCm = parseFloat(document.getElementById('gjatesia').value);
+            let resultDiv = document.getElementById('bmi-result');
+
+            if (!pesha || !gjatesiaCm || pesha <= 0 || gjatesiaCm <= 0) {
+                resultDiv.innerHTML = "<span style='color:#e74c3c;'>Të lutem vendos të dhëna numerike të vlefshme për peshën dhe gjatësinë!</span>";
+                return;
+            }
+
+            // Kthimi i gjatësisë nga cm në metra për formulën e saktë
+            let gjatesiaM = gjatesiaCm / 100;
+            let bmi = pesha / (gjatesiaM * gjatesiaM);
+            bmi = bmi.toFixed(1);
+
+            let kategoria = "";
+            let ngjyra = "";
+
+            if (bmi < 18.5) {
+                kategoria = "Nënpeshë (Rekomandohet shtimi i kalorive dhe konsultimi me mjekun)";
+                ngjyra = "#f39c12"; // Portokalli
+            } else if (bmi >= 18.5 && bmi <= 24.9) {
+                kategoria = "Peshë Normale (Shëndet optimal, vazhdoni dietën e balancuar)";
+                ngjyra = "#27ae60"; // Jeshile e thellë
+            } else if (bmi >= 25 && bmi <= 29.9) {
+                kategoria = "Mbipeshë (Këshillohet reduktimi i sheqernave dhe rritja e aktivitetit fizik)";
+                ngjyra = "#e67e22"; // Portokalli e errët
+            } else {
+                kategoria = "Obezitet (Gjendje rreziku mjekësor, kërkon dietë strikte dhe ndjekje)";
+                ngjyra = "#c0392b"; // E kuqe paralajmëruese
+            }
+
+            resultDiv.innerHTML = `Vlera e BMI-së tuaj është: <strong>${bmi}</strong> <br> <span style="color:${ngjyra}; font-size:0.9em;">Klasifikimi: ${kategoria}</span>`;
+        }
+
+        /* -------------------------------------------
+           LOGJIKA E KUIZIT INTERAKTIV
+           ------------------------------------------- */
+        const pyetjet = [
+            {
+                q: "Cili grup ushqimor ndodhet në bazën (katin më të gjerë) të piramidës ushqimore?",
+                options: ["Ëmbëlsirat dhe Yndyrnat industriale", "Proteinat, Mishi dhe Bulmeti", "Drithërat dhe Karbohidratet komplekse", "Frutat dhe Perimet e freskëta"],
+                ans: 2
+            },
+            {
+                q: "Cili nga makronutrientët e mëposhtëm është kryesisht përgjegjës për ndërtimin dhe riparimin e indeve muskulore?",
+                options: ["Karbohidratet", "Proteinat", "Vitamina C", "Yndyrnat"],
+                ans: 1
+            },
+            {
+                q: "Cila nga këto dieta vlerësohet nga shkenca mjekësore si një ndër dietat më të shëndetshme (sidomos për sistemin kardiovaskular)?",
+                options: ["Dieta me përmbajtje të lartë sheqernash", "Dieta Mesdhetare", "Dieta pa asnjë lloj ushqimi (Agjërimi absolut)", "Dieta e bazuar në ushqime të shpejta (Fast Food)"],
+                ans: 1
+            },
+            {
+                q: "Cila është pasoja biologjike kur organizmi konsumon vazhdimisht më shumë kalori sesa mund të djegë?",
+                options: ["Rritet inteligjenca dhe kapaciteti i trurit", "Kaloritë e tepërta konvertohen në ind adipoz (Obezitet)", "Masa muskulore rritet automatikisht", "Trupi i asgjëson pa lënë asnjë gjurmë"],
+                ans: 1
+            },
+            {
+                q: "Sipas udhëzimeve mjekësore, cila është sasia e rekomanduar e porcioneve të frutave dhe perimeve përgjatë një dite?",
+                options: ["Rreth 3 deri në 5 porcione në ditë", "Vetëm 1 porcion në javë", "Nuk janë të domosdoshme nëse hamë mish", "Rekomandohen vetëm kur jemi të prekur nga virozat"],
+                ans: 0
+            }
+        ];
+
+        let qIndex = 0;
+
+        function loadKuiz() {
+            let containerOps = document.getElementById('quiz-options');
+            let qText = document.getElementById('quiz-question');
+            let feedback = document.getElementById('quiz-feedback');
+            let nextBtn = document.getElementById('btn-next-q');
+
+            // Pastrimi i gjendjes së mëparshme
+            feedback.innerHTML = "";
+            containerOps.innerHTML = "";
+            nextBtn.style.display = "none";
+
+            // Ngarkimi i pyetjes nga array
+            let p = pyetjet[qIndex];
+            qText.innerText = `Pyetja ${qIndex + 1} nga ${pyetjet.length}: ${p.q}`;
+
+            // Krijimi dinamik i butonave për secilin opsion
+            for (let i = 0; i < p.options.length; i++) {
+                let btn = document.createElement("button");
+                btn.className = "quiz-btn";
+                btn.innerText = p.options[i];
+                btn.onclick = function() { checkAns(i, this); };
+                containerOps.appendChild(btn);
+            }
+        }
+
+        function checkAns(zgjedhjaIme, btnClicked) {
+            let p = pyetjet[qIndex];
+            let feedback = document.getElementById('quiz-feedback');
+            let nextBtn = document.getElementById('btn-next-q');
+            let teGjitheButonat = document.getElementById('quiz-options').getElementsByTagName('button');
+
+            // Bllokimi i butonave pas përzgjedhjes së parë për të mos lejuar ndryshimin
+            for (let i = 0; i < teGjitheButonat.length; i++) {
+                teGjitheButonat[i].disabled = true;
+            }
+
+            if (zgjedhjaIme === p.ans) {
+                // Përgjigje e saktë
+                btnClicked.style.backgroundColor = "#27ae60"; // Jeshile
+                btnClicked.style.color = "white";
+                btnClicked.style.borderColor = "#1e8449";
+                feedback.innerHTML = "<span class='correct'>Përgjigje e saktë! Të lumtë!</span>";
+            } else {
+                // Përgjigje e gabuar (Tregohet përgjigja e saktë automatikisht)
+                btnClicked.style.backgroundColor = "#e74c3c"; // E kuqe
+                btnClicked.style.color = "white";
+                btnClicked.style.borderColor = "#c0392b";
+                
+                // Ngjyros opsionin e saktë me jeshile për edukim
+                teGjitheButonat[p.ans].style.backgroundColor = "#27ae60";
+                teGjitheButonat[p.ans].style.color = "white";
+                teGjitheButonat[p.ans].style.borderColor = "#1e8449";
+                
+                feedback.innerHTML = `<span class='wrong'>E gabuar! Përgjigja e saktë shkencore është: "${p.options[p.ans]}"</span>`;
+            }
+
+            // Shfaq butonin për kalimin në pyetjen pasardhëse
+            nextBtn.style.display = "inline-block";
+        }
+
+        function nextQuizQuestion() {
+            qIndex++;
+            if (qIndex < pyetjet.length) {
+                loadKuiz();
+            } else {
+                // Finalizimi i kuizit
+                document.getElementById('quiz-question').innerText = "Përgëzime! Ju keni përfunduar me sukses kuizin e Biologjisë.";
+                document.getElementById('quiz-options').innerHTML = "";
+                document.getElementById('quiz-feedback').innerHTML = "<span style='color:#27ae60;'>Tashmë jeni plotësisht të përgatitur për temën e Dietës Ideale!</span>";
+                document.getElementById('btn-next-q').style.display = "none";
+            }
+        }
+
+        // Inicializimi i pyetjes së parë me hapjen e faqes
+        window.onload = loadKuiz;
+    </script>
+</body>
+</html>
